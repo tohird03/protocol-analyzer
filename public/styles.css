@@ -1,0 +1,538 @@
+/* ============================================================
+   NET//SCOPE — SOC Network Analyzer
+   Design tokens
+   ============================================================ */
+   :root{
+    --bg:        #060a13;
+    --bg-grid:   #0a1322;
+    --panel:     #0d1726;
+    --panel-2:   #111e33;
+    --border:    #1c2e47;
+    --border-lt: #2a4264;
+
+    --cyan:      #4fe3ff;
+    --green:     #36e29a;
+    --red:       #ff5d7a;
+    --amber:     #ffbb5c;
+
+    --text:      #e7eef8;
+    --text-dim:  #8094b3;
+    --text-mute: #4f6080;
+
+    --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+    --font-body:    "Inter", "Segoe UI", sans-serif;
+    --font-mono:    "JetBrains Mono", "Consolas", monospace;
+
+    --radius: 14px;
+  }
+
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+  }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    padding:24px;
+    min-height:100vh;
+    background-image:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(79,227,255,.08), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 0%, rgba(54,226,154,.05), transparent 60%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 36px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 36px);
+    background-attachment:fixed;
+  }
+
+  h1, h2, h3{
+    font-family:var(--font-display);
+    letter-spacing:.02em;
+  }
+
+  /* ============================================================
+     HEADER
+     ============================================================ */
+  .header{
+    position:relative;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:center;
+    gap:18px;
+    background:linear-gradient(180deg, var(--panel), var(--panel-2));
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px 26px;
+    margin-bottom:24px;
+    overflow:hidden;
+  }
+
+  /* signature scanning sweep across the header */
+  .header::after{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-30%;
+    width:30%;
+    height:100%;
+    background:linear-gradient(90deg, transparent, rgba(79,227,255,.10), transparent);
+    animation:sweep 6s linear infinite;
+    pointer-events:none;
+  }
+
+  @keyframes sweep{
+    0%   { left:-30%; }
+    100% { left:130%; }
+  }
+
+  .header h1{
+    font-size:22px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    white-space:nowrap;
+  }
+
+  .header h1::before{
+    content:'';
+    display:inline-block;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 0 0 rgba(54,226,154,.6);
+    animation:pulse-dot 2s ease-out infinite;
+  }
+
+  @keyframes pulse-dot{
+    0%   { box-shadow:0 0 0 0 rgba(54,226,154,.55); }
+    70%  { box-shadow:0 0 0 9px rgba(54,226,154,0); }
+    100% { box-shadow:0 0 0 0 rgba(54,226,154,0); }
+  }
+
+  .logo-accent{ color:var(--cyan); }
+
+  /* top metrics strip */
+  .top-metrics{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    background:rgba(6,10,19,.55);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+  }
+
+  .metric{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--text-dim);
+    padding:10px 18px;
+    border-right:1px solid var(--border);
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    min-width:96px;
+  }
+
+  .metric:last-child{ border-right:none; }
+
+  .metric span{
+    font-size:18px;
+    font-weight:700;
+    color:var(--text);
+  }
+
+  #securityScore { color:var(--green); }
+  #tlsScore { color:var(--cyan); }
+  #protocolScore { color:var(--amber); }
+  #vpnCount { color:var(--green); }
+
+  /* ============================================================
+     FILTERS
+     ============================================================ */
+  .filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:24px;
+  }
+
+  .filters button{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:.06em;
+    background:var(--panel);
+    color:var(--text-dim);
+    border:1px solid var(--border);
+    padding:9px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:border-color .2s, color .2s, background .2s, transform .15s;
+  }
+
+  .filters button:hover{
+    border-color:var(--cyan);
+    color:var(--cyan);
+    transform:translateY(-1px);
+  }
+
+  .filters button:active,
+  .filters button.active{
+    background:rgba(79,227,255,.12);
+    border-color:var(--cyan);
+    color:var(--cyan);
+  }
+
+  /* ============================================================
+     PROTOCOL STAT CARDS
+     ============================================================ */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+    gap:14px;
+    margin-bottom:24px;
+  }
+
+  .card{
+    --accent:#4fe3ff;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:18px 18px 16px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .2s ease, border-color .2s ease;
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.12em;
+    color:var(--text-dim);
+    text-transform:uppercase;
+  }
+
+  .card::before{
+    content:'';
+    position:absolute;
+    top:0; left:0;
+    width:100%;
+    height:3px;
+    background:var(--accent);
+    opacity:.85;
+  }
+
+  .card::after{
+    content:'';
+    position:absolute;
+    width:140px;
+    height:140px;
+    background:var(--accent);
+    opacity:.06;
+    top:-70px;
+    right:-70px;
+    border-radius:50%;
+  }
+
+  .card h2{
+    margin-top:8px;
+    font-size:30px;
+    font-weight:700;
+    font-family:var(--font-display);
+    letter-spacing:0;
+    color:var(--text);
+    text-transform:none;
+  }
+
+  .card:hover{
+    transform:translateY(-3px);
+    border-color:var(--border-lt);
+  }
+
+  /* ============================================================
+     GENERIC PANELS
+     ============================================================ */
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:20px;
+  }
+
+  .panel h2{
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    margin-bottom:14px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  /* secondary analysis grid */
+  .analysis-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:18px;
+    margin:24px 0;
+  }
+
+  .analysis-grid .panel > div:empty::after,
+  .dashboard .panel > div:empty::after,
+  #protocolAnalysis:empty::after,
+  #ipIntel:empty::after{
+    content:'No data yet — waiting for traffic…';
+    display:block;
+    color:var(--text-mute);
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    padding:8px 2px;
+  }
+
+  /* ============================================================
+     CHART
+     ============================================================ */
+  .chart-wrap{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:18px;
+    margin-bottom:24px;
+  }
+
+  canvas{
+    border-radius:10px;
+    width:100% !important;
+  }
+
+  /* ============================================================
+     DASHBOARD (3 col live feed)
+     ============================================================ */
+  .dashboard{
+    display:grid;
+    grid-template-columns:1fr 1.4fr 1.4fr;
+    gap:18px;
+    margin:24px 0;
+  }
+
+  /* PPS hero readout */
+  .pps-panel{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+
+  .pps-ring{
+    position:relative;
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:6px;
+    background:
+      radial-gradient(circle, var(--panel) 58%, transparent 59%),
+      conic-gradient(var(--cyan) 0deg, transparent 0deg);
+    animation:spin-ring 4s linear infinite;
+  }
+
+  @keyframes spin-ring{
+    0%   { background: radial-gradient(circle, var(--panel) 58%, transparent 59%), conic-gradient(var(--cyan) 0deg, rgba(79,227,255,.08) 60deg, transparent 60deg); }
+    100% { background: radial-gradient(circle, var(--panel) 58%, transparent 59%), conic-gradient(var(--cyan) 360deg, rgba(79,227,255,.08) 420deg, transparent 420deg); }
+  }
+
+  .pps-ring #pps{
+    font-family:var(--font-mono);
+    font-size:34px;
+    font-weight:700;
+    color:var(--cyan);
+  }
+
+  .pps-label{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.2em;
+    color:var(--text-mute);
+    margin-top:10px;
+    text-transform:uppercase;
+  }
+
+  #threats,
+  #topIps,
+  #protocolRisk,
+  #protocolAnalysis,
+  #ipIntel,
+  #tlsVersions,
+  #vpnStats,
+  #sessionAnalysis,
+  #tlsAnalysis{
+    max-height:300px;
+    overflow:auto;
+    padding-right:4px;
+  }
+
+  /* ============================================================
+     THREATS
+     ============================================================ */
+  .threat{
+    background:rgba(255,93,122,.08);
+    border-left:3px solid var(--red);
+    padding:10px 12px;
+    margin-bottom:8px;
+    border-radius:6px;
+    font-size:13px;
+    line-height:1.5;
+  }
+
+  .threat b{
+    color:var(--red);
+    font-family:var(--font-mono);
+  }
+
+  /* ============================================================
+     IP / ANALYSIS CARDS
+     ============================================================ */
+  .ip-card{
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    padding:10px 12px;
+    border-radius:8px;
+    margin-bottom:8px;
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+  }
+
+  .analysis-card{
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:12px 14px;
+    margin-bottom:8px;
+    font-size:13px;
+    line-height:1.5;
+  }
+
+  .analysis-card b{ color:var(--cyan); }
+
+  /* ============================================================
+     TABLE
+     ============================================================ */
+  .table-wrap{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    margin-top:24px;
+    overflow:hidden;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-family:var(--font-mono);
+    font-size:12.5px;
+  }
+
+  thead{
+    background:rgba(79,227,255,.10);
+  }
+
+  th{
+    padding:14px 16px;
+    text-align:left;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--cyan);
+    border-bottom:1px solid var(--border);
+  }
+
+  td{
+    padding:11px 16px;
+    border-bottom:1px solid var(--border);
+    color:var(--text-dim);
+  }
+
+  tbody tr:hover{
+    background:var(--panel-2);
+    color:var(--text);
+  }
+
+  tbody tr:last-child td{
+    border-bottom:none;
+  }
+
+  /* ============================================================
+     SECTION LABELS
+     ============================================================ */
+  .section-title{
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--text-mute);
+    margin:28px 0 14px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+
+  .section-title::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:var(--border);
+  }
+
+  /* ============================================================
+     SCROLLBARS
+     ============================================================ */
+  ::-webkit-scrollbar{ width:7px; height:7px; }
+  ::-webkit-scrollbar-track{ background:transparent; }
+  ::-webkit-scrollbar-thumb{
+    background:var(--border-lt);
+    border-radius:10px;
+  }
+  ::-webkit-scrollbar-thumb:hover{ background:var(--cyan); }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media(max-width:1200px){
+    .dashboard{ grid-template-columns:1fr; }
+    .analysis-grid{ grid-template-columns:1fr; }
+  }
+
+  @media(max-width:640px){
+    body{ padding:14px; }
+    .header{ padding:18px; }
+    .header h1{ font-size:18px; }
+    .metric{ min-width:80px; padding:8px 12px; font-size:11px; }
+    .metric span{ font-size:15px; }
+    .card h2{ font-size:24px; }
+  }
+
+  /* ============================================================
+     MOTION PREFERENCES
+     ============================================================ */
+  @media (prefers-reduced-motion: reduce){
+    .header::after,
+    .header h1::before,
+    .pps-ring{
+      animation:none;
+    }
+  }

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Network Analyzer PRO</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+
+<body>
+
+  <h1>🔐 Real-Time Protocols Analyzer PRO</h1>
+  <div class="top-metrics">
+    <div class="metric">⚡ PPS: <span id="pps">0</span></div>
+    <div class="metric">🛡 Score: <span id="securityScore">100</span></div>
+    <div class="metric">🌐 TLS Score: <span id="tlsScore">0</span></div>
+    <div class="metric">
+      📊 Protocol Score: <span id="protocolScore">0</span>
+    </div>
+    <div class="metric">🔑 VPN: <span id="vpnCount">0</span></div>
+  </div>
+  <div class="stats">
+    <div class="panel">
+      <h2>🔐 Protocol Risk</h2>
+      <div id="protocolRisk"></div>
+    </div>
+
+    <div class="panel">
+      <h2>🌍 Session Analysis</h2>
+      <div id="sessionAnalysis"></div>
+    </div>
+
+    <div class="panel">
+      <h2>🔐 TLS Deep Analysis</h2>
+      <div id="tlsAnalysis"></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="card">TLS <h2 id="tls">0</h2>
+    </div>
+    <div class="card">HTTP <h2 id="http">0</h2>
+    </div>
+    <div class="card">HTTPS <h2 id="https">0</h2>
+    </div>
+    <div class="card">SSH <h2 id="ssh">0</h2>
+    </div>
+    <div class="card">DNS <h2 id="dns">0</h2>
+    </div>
+    <div class="card">ICMP <h2 id="icmp">0</h2>
+    </div>
+    <div class="card">ARP <h2 id="arp">0</h2>
+    </div>
+    <div class="card">FTP <h2 id="ftp">0</h2>
+    </div>
+
+    <!-- 🔥 YANGILAR -->
+    <div class="card">TCP <h2 id="tcp">0</h2>
+    </div>
+    <div class="card">UDP <h2 id="udp">0</h2>
+    </div>
+    <div class="card">OTHER <h2 id="other">0</h2>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="panel">
+      <h2>🔐 TLS Versions</h2>
+      <div id="tlsVersions"></div>
+    </div>
+
+    <div class="panel">
+      <h2>🌍 VPN Protocols</h2>
+      <div id="vpnStats"></div>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Security Score</h2>
+      <h1 id="securityScore">100</h1>
+    </div>
+  </div>
+
+  <canvas id="chart"></canvas>
+
+  <div class="dashboard">
+
+    <div class="panel">
+      <h2>⚡ Packets Per Second</h2>
+      <h1 id="pps">0</h1>
+    </div>
+
+    <div class="panel">
+      <h2>🚨 Security Threats</h2>
+      <div id="threats"></div>
+    </div>
+
+    <div class="panel">
+      <h2>🌍 Top Active IPs</h2>
+      <div id="topIps"></div>
+    </div>
+
+  </div>
+
+  <h2>🔍 Protocol Analysis</h2>
+  <div id="protocolAnalysis"></div>
+
+  <h2>🌐 IP Intelligence</h2>
+  <div id="ipIntel"></div>
+
+  <div class="filters">
+    <button onclick="setFilter('ALL')">ALL</button>
+    <button onclick="setFilter('TLS')">TLS</button>
+    <button onclick="setFilter('HTTP')">HTTP</button>
+    <button onclick="setFilter('HTTPS')">HTTPS</button>
+    <button onclick="setFilter('SSH')">SSH</button>
+    <button onclick="setFilter('DNS')">DNS</button>
+    <button onclick="setFilter('ICMP')">ICMP</button>
+    <button onclick="setFilter('ARP')">ARP</button>
+    <button onclick="setFilter('FTP')">FTP</button>
+    <button onclick="setFilter('TCP')">TCP</button>
+    <button onclick="setFilter('UDP')">UDP</button>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Time</th>
+        <th>Source</th>
+        <th>Destination</th>
+        <th>Protocol</th>
+      </tr>
+    </thead>
+    <tbody id="packets"></tbody>
+  </table>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
